@@ -1,0 +1,74 @@
+{
+  "title": "Aii-Verifier Input Configuration",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Verification Mode",
+      "type": "string",
+      "description": "Choose `auto` (detect RAG items vs tool calls per row), `rag_verify`, `tool_verify`, or `audit_receipts`.",
+      "enum": ["auto", "rag_verify", "tool_verify", "audit_receipts"],
+      "default": "auto",
+      "editor": "select"
+    },
+    "items": {
+      "title": "Items to Verify (RAG Answers or Agent Tool Calls)",
+      "type": "array",
+      "description": "Array of verification items. RAG items use `{id?, question, evidence, answer, gold?, modelId?}`. Tool-call items use `{id?, question, tool, args, numericKeys?, dateKeys?, literalKeys?}`.",
+      "editor": "json",
+      "prefill": [
+        {
+          "id": "demo-wrong-slot",
+          "question": "What percentage is the middle stock band?",
+          "evidence": "Low stocks are the bottom 30%, medium are the middle 40%, and high are the top 30%.",
+          "answer": "30",
+          "gold": "40"
+        },
+        {
+          "id": "demo-certified",
+          "question": "What percentage is the middle stock band?",
+          "evidence": "Low stocks are the bottom 30%, medium are the middle 40%, and high are the top 30%.",
+          "answer": "40",
+          "gold": "40"
+        },
+        {
+          "id": "demo-tool-delta-bug",
+          "question": "What is the percent change from 480 to 612?",
+          "tool": "finance",
+          "args": {
+            "kind": "percent_change",
+            "old_value": 480,
+            "new_value": 132
+          }
+        }
+      ]
+    },
+    "modelId": {
+      "title": "Default Model ID (for Receipt Logs)",
+      "type": "string",
+      "description": "Identifier recorded in each SHA-256 hash-chained receipt when an item does not specify `modelId`.",
+      "default": "rag-under-test",
+      "editor": "textfield"
+    },
+    "emitReceipts": {
+      "title": "Emit SHA-256 Hash-Chained Audit Receipts",
+      "type": "boolean",
+      "description": "Generate an append-only tamper-evident SHA-256 hash chain linking question, evidence, answer, and timestamp digests.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "requireAllCertified": {
+      "title": "Fail Run on Any Refusal (CI Gate Mode)",
+      "type": "boolean",
+      "description": "If checked, marks the Actor run as FAILED whenever any item returns AMBIGUOUS, ECHO, ABSENT, UNGROUNDED, or WRONG_TOOL.",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "verifyReceiptChain": {
+      "title": "Verify Existing SHA-256 Receipt Chain (Optional)",
+      "type": "array",
+      "description": "Optional array of previously generated Aii-Verifier receipt records to audit for tampering, reordering, or broken links.",
+      "editor": "json"
+    }
+  }
+}
