@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Verification Verdicts",
+      "transformation": {
+        "fields": [
+          "id",
+          "kind",
+          "status",
+          "ok",
+          "question",
+          "answer",
+          "better",
+          "caught_containment_false_positive",
+          "reason"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "id": { "label": "ID", "format": "text" },
+          "kind": { "label": "Type", "format": "text" },
+          "status": { "label": "Verdict", "format": "text" },
+          "ok": { "label": "Certified", "format": "boolean" },
+          "question": { "label": "Question", "format": "text" },
+          "answer": { "label": "Candidate Answer", "format": "text" },
+          "better": { "label": "Better Span", "format": "text" },
+          "caught_containment_false_positive": { "label": "Caught Containment Bug", "format": "boolean" },
+          "reason": { "label": "Reason", "format": "text" }
+        }
+      }
+    }
+  }
+}
