@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Aii-Verifier Audit & Verdict Output",
+  "type": "object",
+  "properties": {
+    "verdicts": {
+      "type": "string",
+      "title": "Verification Verdicts Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Audit Summary (OUTPUT Key)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
