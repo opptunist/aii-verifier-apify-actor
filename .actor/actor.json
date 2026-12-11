@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "aii-rag-grounding-verifier",
+  "title": "AI Grounding Verifier & Tool-Call Gate (MCP + SHA-256 Receipts)",
+  "description": "Fail-closed RAG sufficiency verifier, pre-execution AI tool-call provenance gate, and tamper-evident SHA-256 receipt auditor. Runs as both a batch Apify Actor and a Standby / Hosted MCP server.",
+  "version": "0.2",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
