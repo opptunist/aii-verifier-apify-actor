@@ -1,0 +1,22 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor Batch Run Start",
+    "eventDescription": "Charged once when starting a batch verification run.",
+    "eventPriceUsd": 0.0005
+  },
+  "item-verified": {
+    "eventTitle": "RAG Answer Grounding Check",
+    "eventDescription": "Charged per RAG answer verified against evidence (includes naive-containment audit & SHA-256 receipt link).",
+    "eventPriceUsd": 0.002
+  },
+  "tool-verified": {
+    "eventTitle": "Agent Tool-Call Provenance Gate",
+    "eventDescription": "Charged per proposed agent tool call verified before execution.",
+    "eventPriceUsd": 0.002
+  },
+  "receipt-audited": {
+    "eventTitle": "SHA-256 Receipt Chain Audit",
+    "eventDescription": "Charged per cryptographic integrity verification of an audit receipt chain.",
+    "eventPriceUsd": 0.005
+  }
+}
